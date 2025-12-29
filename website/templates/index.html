@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptop Price Predictor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        .wrapper {
+            max-width: 550px;
+            width: 100%;
+            background: #fff;
+            margin: 20px auto;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+        }
+
+        .wrapper .title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            background: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .wrapper .form {
+            width: 100%;
+        }
+
+        .wrapper .form .inputfield {
+            margin-bottom: 22px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .wrapper .form .inputfield label {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .wrapper .form .inputfield label i {
+            margin-right: 8px;
+            color: #6a11cb;
+        }
+
+        .check {
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .check > div {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 10px;
+            border: 1px solid #eaeaea;
+        }
+
+        .check label {
+            padding: 0px 10px 0px 0px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .wrapper .form .inputfield .input {
+            width: 100%;
+            outline: none;
+            border: 2px solid #eef2f7;
+            font-size: 15px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .wrapper .form .inputfield .input:focus {
+            border-color: #6a11cb;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+        }
+
+        .wrapper .form .inputfield .custom_select {
+            position: relative;
+            width: 100%;
+        }
+
+        .wrapper .form .inputfield .custom_select:before {
+            content: '\f078';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            transform: translateY(-50%);
+            color: #6a11cb;
+            pointer-events: none;
+        }
+
+        .wrapper .form .inputfield .custom_select select {
+            width: 100%;
+            height: 48px;
+            border: 0px;
+            padding: 12px 15px;
+            font-size: 15px;
+            border: 2px solid #eef2f7;
+            border-radius: 10px;
+            appearance: none;
+            background: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .wrapper .form .inputfield .custom_select select:focus {
+            border-color: #6a11cb;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+        }
+
+        .wrapper .form .inputfield .btn {
+            width: 100%;
+            padding: 15px 10px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            background: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+            color: #fff;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(106, 17, 203, 0.3);
+        }
+
+        .wrapper .form .inputfield .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(106, 17, 203, 0.4);
+        }
+
+        .wrapper .form .inputfield .btn:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: linear-gradient(to right, #f8f9fa, #eef2f7);
+            border-radius: 10px;
+            text-align: center;
+            border-left: 5px solid #2575fc;
+        }
+
+        .result p {
+            color: #2c3e50;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .result p span {
+            color: #6a11cb;
+            font-size: 24px;
+        }
+
+        footer {
+            margin-top: 30px;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            font-size: 15px;
+            width: 100%;
+            max-width: 550px;
+            opacity: 0.9;
+        }
+
+        footer p {
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer .developer {
+            font-weight: 600;
+            color: #6a11cb;
+            background: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+            -webkit-text-fill-color: transparent;
+        }
+
+        footer .heart {
+            color: #ff4757;
+            margin: 0 5px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .wrapper {
+                padding: 30px 20px;
+            }
+            
+            .wrapper .title {
+                font-size: 24px;
+            }
+            
+            .check {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .check > div {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="title">
+            <i class="fas fa-laptop"></i> Laptop Price Predictor
+        </div>
+        <form action="/" method="POST">
+            <div class="form">
+                <div class="inputfield">
+                    <label for="ram"><i class="fas fa-memory"></i> Ram (GB)</label>
+                    <input class="input" type="text" name="ram" required placeholder="Enter RAM size (e.g., 8, 16)">
+                </div>
+                <div class="inputfield">
+                    <label for="weight"><i class="fas fa-weight"></i> Weight (Kg)</label>
+                    <input class="input" type="text" name="weight" required placeholder="Enter weight in kilograms">
+                </div>
+                <div class="inputfield">
+                    <label for="company"><i class="fas fa-building"></i> Company</label>
+                    <div class="custom_select">
+                        <select name="company" id="company">
+                            <option value="" selected hidden>Select Manufacturer</option>
+                            <option value="acer">Acer</option>
+                            <option value="apple">Apple</option>
+                            <option value="asus">Asus</option>
+                            <option value="dell">Dell</option>
+                            <option value="hp">HP</option>
+                            <option value="lenovo">Lenovo</option>
+                            <option value="msi">MSI</option>
+                            <option value="toshiba">Toshiba</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="inputfield">
+                    <label for="typename"><i class="fas fa-laptop-code"></i> Type Name</label>
+                    <div class="custom_select">
+                        <select name="typename" id="typename">
+                            <option value="" selected hidden>Select Laptop Type</option>
+                            <option value="2in1convertible">2 in 1 Convertible</option>
+                            <option value="gaming">Gaming</option>
+                            <option value="netbook">Net Book</option>
+                            <option value="notebook">Note Book</option>
+                            <option value="ultrabook">Ultra Book</option>
+                            <option value="workstation">Workstation</option>
+                        </select> 
+                    </div>
+                </div>
+                <div class="inputfield">
+                    <label for="opsys"><i class="fab fa-windows"></i> Operating System</label>           
+                    <div class="custom_select">
+                        <select name="opsys" id="opsys">
+                            <option value="" selected hidden>Select Operating System</option>
+                            <option value="windows">Windows</option>
+                            <option value="mac">Mac</option>
+                            <option value="linux">Linux</option>
+                            <option value="other">Other</option>
+                        </select> 
+                    </div>
+                </div>
+                <div class="inputfield">
+                    <label for="cpuname"><i class="fas fa-microchip"></i> CPU</label>   
+                    <div class="custom_select">
+                        <select name="cpuname" id="cpuname">
+                            <option value="" selected hidden>Select Processor</option>
+                            <option value="intelcorei3">Intel Core i3</option>
+                            <option value="intelcorei5">Intel Core i5</option>
+                            <option value="intelcorei7">Intel Core i7</option>
+                            <option value="amd">AMD</option>
+                            <option value="other">Other</option>
+                        </select>  
+                    </div>
+                </div>
+                <div class="inputfield">
+                    <label for="gpuname"><i class="fas fa-desktop"></i> GPU</label>
+                    <div class="custom_select">
+                        <select name="gpuname" id="gpuname">
+                            <option value="" selected hidden>Select Graphics Card</option>
+                            <option value="intel">Intel</option>
+                            <option value="amd">AMD</option>
+                            <option value="nvidia">Nvidia</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="check">   
+                    <div>
+                        <label for="touchscreen"><i class="fas fa-hand-point-up"></i> Touch Screen</label>
+                        <input type="checkbox" name="touchscreen" id="touchscreen">
+                    </div>
+                    <div>
+                        <label for="ips"><i class="fas fa-eye"></i> IPS Display</label>
+                        <input type="checkbox" name="ips" id="ips">
+                    </div>
+                </div>
+    
+                <div class="inputfield">
+                    <input class="btn" type="submit" value="Predict Price">
+                </div>
+            </div>
+        </form>
+
+        <div class="result">
+            {% if pred != 0 %}
+            <p>Estimated Price: <span>LKR {{pred}}</span></p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <footer>
+        <p>Made with <span class="heart">❤</span> by <span class="#" style="color: #f8f9fa;">Vikash Udarsha</span></p>
+    </footer>
+</body>
+</html>

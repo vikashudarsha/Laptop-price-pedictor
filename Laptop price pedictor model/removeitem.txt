@@ -1,0 +1,6 @@
+laptop_ID
+Inches
+Product
+ScreenResolution
+Cpu
+Gpu
